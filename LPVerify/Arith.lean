@@ -157,7 +157,7 @@ theorem dualNonnegAndZeroWhereAbsent_imp
 theorem arraySub_size_of_eq (a b : Array Rat) (h : a.size = b.size) :
     (arraySub a b).size = a.size := by
   unfold arraySub
-  rw [if_pos h, Array.size_zipWith, h, Nat.min_self]
+  rw [ite_eq_left h, Array.size_zipWith, h, Nat.min_self]
 
 /-- `arraySub a b` at index `i` is `a[i]! - b[i]!`, given sizes match
     and `i` is in range. -/
@@ -169,7 +169,7 @@ theorem arraySub_get!_of_eq
     rw [Array.size_zipWith]
     exact Nat.lt_min.mpr ⟨hi, hib⟩
   unfold arraySub
-  rw [if_pos h]
+  rw [ite_eq_left h]
   rw [getElem!_pos (Array.zipWith (fun x y => x - y) a b) i hZip]
   rw [Array.getElem_zipWith]
   rw [← getElem!_pos a i hi, ← getElem!_pos b i hib]
@@ -188,7 +188,7 @@ theorem arraySub_get!_of_eq
 theorem vDot_eq_dot {n : Nat} (a b : Vector Rat n) :
     vDot a b = dot a.toArray b.toArray := by
   unfold vDot dot
-  rw [if_pos (by rw [a.size_toArray, b.size_toArray])]
+  rw [ite_eq_left (by rw [a.size_toArray, b.size_toArray])]
   rw [a.size_toArray]
 
 /-- `vPrimalObj` agrees with `primalObj` on the underlying array. -/
@@ -258,7 +258,7 @@ private theorem dot_eq_dotPrefix
     (a b : Array Rat) (h : a.size = b.size) :
     dot a b = dotPrefix a b a.size := by
   unfold dot
-  rw [if_pos h]
+  rw [ite_eq_left h]
   exact dotFold_eq_dotPrefix a b a.size
 
 private theorem dotPrefix_set_within
@@ -280,7 +280,7 @@ private theorem dotPrefix_set_within
         rw [dotPrefix, ih (by omega)]
         rw [getElem!_pos (a.set n v hr) n hnSet]
         rw [Array.getElem_set]
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         have hnn : ¬ n < n := by omega
         have hnns : n < n + 1 := by omega
         simp [hnn, hnns]
@@ -433,7 +433,7 @@ theorem Array.addSmul_size_of_eq
     (x r : Array Rat) (lam : Rat) (h : x.size = r.size) :
     (Array.addSmul x lam r).size = x.size := by
   unfold Array.addSmul
-  rw [if_pos h, Array.size_zipWith, h, Nat.min_self]
+  rw [ite_eq_left h, Array.size_zipWith, h, Nat.min_self]
 
 theorem Array.addSmul_get!_of_eq
     (x r : Array Rat) (lam : Rat) (h : x.size = r.size)
@@ -444,7 +444,7 @@ theorem Array.addSmul_get!_of_eq
     rw [Array.size_zipWith]
     exact Nat.lt_min.mpr ⟨hi, hir⟩
   unfold Array.addSmul
-  rw [if_pos h]
+  rw [ite_eq_left h]
   rw [getElem!_pos (Array.zipWith (fun xj rj => xj + lam * rj) x r) i hZip]
   rw [Array.getElem_zipWith]
   rw [← getElem!_pos x i hi, ← getElem!_pos r i hir]
